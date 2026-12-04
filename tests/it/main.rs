@@ -1,4 +1,4 @@
-//! cdsk's integration tests: every scenario runs against recorded fixtures and
+//! czfs's integration tests: every scenario runs against recorded fixtures and
 //! plans actions; nothing touches a pool or a filesystem.
 
 mod common;

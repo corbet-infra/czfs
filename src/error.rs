@@ -1,11 +1,11 @@
-//! cdsk's error type.
+//! czfs's error type.
 
 use std::path::PathBuf;
 
-/// The result type every cdsk operation returns.
+/// The result type every czfs operation returns.
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// Everything cdsk can refuse or fail with.
+/// Everything czfs can refuse or fail with.
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// A geometry other than logical 4096 and physical 4096.
@@ -47,7 +47,7 @@ pub enum Error {
     /// The declaration is invalid.
     #[error("declaration: {0}")]
     Declaration(String),
-    /// cdsk declined an operation for safety.
+    /// czfs declined an operation for safety.
     #[error("refused: {0}")]
     Refused(String),
     /// No disk is bound to the instance.

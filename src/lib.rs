@@ -1,4 +1,4 @@
-//! `cdsk` — the storage software behind `nixstorage`'s declarations.
+//! `czfs` — the storage software behind `nixstorage`'s declarations.
 //!
 //! It does four things, all through declared data:
 //!
@@ -19,12 +19,12 @@
 //!
 //! ```
 //! use cdrv::{EventLog, SectorSize, Source, Timestamp};
-//! use cdsk::disks::{plan_create_zvol, zvol_device};
+//! use czfs::disks::{plan_create_zvol, zvol_device};
 //!
 //! let device = zvol_device("tank/apps/vmdev/example-vm");
 //! assert!(device.sector.is_four_kn());
 //!
-//! let mut log = EventLog::new("example-host", Source::Cdsk, 1);
+//! let mut log = EventLog::new("example-host", Source::Czfs, 1);
 //! let plan = plan_create_zvol(
 //!     "tank/apps/vmdev/example-vm",
 //!     10_240,
@@ -41,8 +41,8 @@
 //!     &mut log,
 //!     Timestamp::from_millis(0),
 //! );
-//! assert!(matches!(refused, Err(cdsk::Error::NotFourKn { .. })));
-//! # Ok::<(), cdsk::Error>(())
+//! assert!(matches!(refused, Err(czfs::Error::NotFourKn { .. })));
+//! # Ok::<(), czfs::Error>(())
 //! ```
 #![forbid(unsafe_code)]
 
@@ -99,7 +99,7 @@ pub fn converge(
     host: &str,
     at: Timestamp,
 ) -> Result<ConvergePlan> {
-    let mut log = EventLog::new(host, Source::Cdsk, 1);
+    let mut log = EventLog::new(host, Source::Czfs, 1);
     let (mut plan, shape) = shape::converge(decl, zfs, &mut log, at)?;
     let (ownership_plan, ownership) = owner::converge(decl, fs, &mut log, at)?;
     plan.absorb(ownership_plan);

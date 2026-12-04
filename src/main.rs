@@ -1,4 +1,4 @@
-//! The `cdsk` command: print a plan; execute it only with `--apply`.
+//! The `czfs` command: print a plan; execute it only with `--apply`.
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -6,14 +6,14 @@ use std::process::ExitCode;
 use cdrv::Timestamp;
 use clap::{Parser, Subcommand};
 
-use cdsk::disks::{CLEAN, plan_reset};
-use cdsk::fixture::{FixtureFs, FixtureState, FixtureZfs};
-use cdsk::plan::{CommandRunner, Plan};
-use cdsk::{Declaration, Error, Result};
+use czfs::disks::{CLEAN, plan_reset};
+use czfs::fixture::{FixtureFs, FixtureState, FixtureZfs};
+use czfs::plan::{CommandRunner, Plan};
+use czfs::{Declaration, Error, Result};
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "cdsk",
+    name = "czfs",
     version,
     about = "Storage convergence and instance disks for the VM/GPU system"
 )]
@@ -62,7 +62,7 @@ fn main() -> ExitCode {
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
-            eprintln!("cdsk: {error}");
+            eprintln!("czfs: {error}");
             ExitCode::FAILURE
         }
     }
@@ -86,7 +86,7 @@ fn plan_converge(decl_path: &Path, state_path: &Path, apply: bool) -> Result<()>
     let state: FixtureState = read_json(state_path, "state")?;
     let zfs = FixtureZfs::new(&state);
     let fs = FixtureFs::new(&state);
-    let converged = cdsk::converge(&decl, &zfs, &fs, &hostname(), now())?;
+    let converged = czfs::converge(&decl, &zfs, &fs, &hostname(), now())?;
     print_plan(&converged.plan, apply)
 }
 
@@ -99,7 +99,7 @@ fn plan_reset_command(instance: &str, state_path: &Path, apply: bool) -> Result<
         .ok_or_else(|| Error::UnknownInstance(instance.to_owned()))?;
     let zfs = FixtureZfs::new(&state);
     let fs = FixtureFs::new(&state);
-    let mut log = cdrv::EventLog::new(hostname(), cdrv::Source::Cdsk, 1);
+    let mut log = cdrv::EventLog::new(hostname(), cdrv::Source::Czfs, 1);
     let plan = plan_reset(&disk, CLEAN, &zfs, &fs, &mut log, now())?;
     print_plan(&plan, apply)
 }
@@ -117,10 +117,10 @@ fn print_plan(plan: &Plan, apply: bool) -> Result<()> {
     }
     if apply {
         plan.run(&CommandRunner)?;
-        eprintln!("cdsk: applied {} action(s)", plan.actions.len());
+        eprintln!("czfs: applied {} action(s)", plan.actions.len());
     } else {
         eprintln!(
-            "cdsk: {} action(s) planned; nothing runs without --apply",
+            "czfs: {} action(s) planned; nothing runs without --apply",
             plan.actions.len()
         );
     }

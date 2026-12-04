@@ -1,10 +1,10 @@
 [package]
-name = "cdsk"
+name = "czfs"
 version = "0.1.0"
 edition = "2024"
 license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 description = "Storage convergence and instance disks for the VM/GPU system"
-repository = "https://git.corbet.ch/corbet-infra/cdsk"
+repository = "https://git.corbet.ch/corbet-infra/czfs"
 
 [dependencies]
 cdrv = { git = "https://git.corbet.ch/corbet-infra/cdrv.git", branch = "main" }

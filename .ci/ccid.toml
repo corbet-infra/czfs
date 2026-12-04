@@ -1,5 +1,5 @@
 schema = 1
-project = "cdsk"
+project = "czfs"
 
 # Select affected checks explicitly; no implicit full language/platform matrix.
 [checks.rust]

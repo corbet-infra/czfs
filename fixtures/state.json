@@ -128,7 +128,7 @@
       "mode": "0700",
       "dir": true
     },
-    "/var/lib/cdsk/example-vm.save": {
+    "/var/lib/czfs/example-vm.save": {
       "uid": 0,
       "gid": 0,
       "mode": "0600",
@@ -140,7 +140,7 @@
       "instance": "example-vm",
       "dataset": "tank/apps/vmdev/example-vm",
       "base": "tank/apps/vms/example",
-      "save_image": "/var/lib/cdsk/example-vm.save"
+      "save_image": "/var/lib/czfs/example-vm.save"
     }
   }
 }

@@ -55,21 +55,10 @@ dependencies = [
 [[package]]
 name = "cdrv"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-infra/cdrv.git?branch=main#9282b5009479ea444633b69836d92aed12cfcd5a"
+source = "git+https://git.corbet.ch/corbet-infra/cdrv.git?branch=main#72beb7c38352b0ed845b4b90a3eda71a147a3046"
 dependencies = [
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "cdsk"
-version = "0.1.0"
-dependencies = [
- "cdrv",
- "clap",
- "serde",
- "serde_json",
- "thiserror",
 ]
 
 [[package]]
@@ -117,6 +106,17 @@ name = "colorchoice"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d07550c9036bf2ae0c684c4297d503f838287c83c53686d05370d0e139ae570"
+
+[[package]]
+name = "czfs"
+version = "0.1.0"
+dependencies = [
+ "cdrv",
+ "clap",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
 
 [[package]]
 name = "heck"

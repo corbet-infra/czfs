@@ -2,9 +2,9 @@
 
 use cdrv::{EventLog, Source, Timestamp};
 
-use cdsk::fixture::FixtureState;
-use cdsk::layout::{LayoutDecl, SfdiskTable};
-use cdsk::{Declaration, Plan};
+use czfs::fixture::FixtureState;
+use czfs::layout::{LayoutDecl, SfdiskTable};
+use czfs::{Declaration, Plan};
 
 /// A fixed clock so event ordering in tests is deterministic.
 pub fn at() -> Timestamp {
@@ -13,7 +13,7 @@ pub fn at() -> Timestamp {
 
 /// An event log for the synthetic host.
 pub fn log() -> EventLog {
-    EventLog::new("example-host", Source::Cdsk, 1)
+    EventLog::new("example-host", Source::Czfs, 1)
 }
 
 /// The recorded host state.

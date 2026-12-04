@@ -1,6 +1,6 @@
 //! Instance disks: 4Kn zvols, image clones, snapshots and reset to clean.
 //!
-//! Every instance disk is a clone of a base image's `@clean` snapshot. cdsk
+//! Every instance disk is a clone of a base image's `@clean` snapshot. czfs
 //! never destroys a snapshot or a dataset; a reset is `zfs rollback -r` on the
 //! instance's own dataset, which is refused unless the dataset is a clone of
 //! the declared base. The golden image is therefore never a rollback target.
@@ -114,7 +114,7 @@ pub fn plan_clone_image(
     }
     if zfs.exists(target)? {
         return Err(Error::Refused(format!(
-            "{target} already exists; cdsk never reuses an instance disk"
+            "{target} already exists; czfs never reuses an instance disk"
         )));
     }
     if !zfs.snapshots(base)?.iter().any(|name| name == CLEAN) {
@@ -329,7 +329,7 @@ impl cdrv::DiskReset for DiskResetter<'_> {
         let first_seq = u64::try_from(self.events.borrow().len())
             .unwrap_or(u64::MAX)
             .saturating_add(1);
-        let mut log = EventLog::new(self.host.clone(), Source::Cdsk, first_seq);
+        let mut log = EventLog::new(self.host.clone(), Source::Czfs, first_seq);
         let plan = plan_reset(disk, CLEAN, self.zfs, self.fs, &mut log, self.at).map_err(boxed)?;
         plan.run(self.runner).map_err(boxed)?;
         self.events.borrow_mut().extend(plan.events);

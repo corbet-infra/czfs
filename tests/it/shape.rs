@@ -1,12 +1,12 @@
 //! Dataset shape convergence.
 
-use cdsk::Plan;
-use cdsk::fixture::{FixtureFs, FixtureZfs};
+use czfs::Plan;
+use czfs::fixture::{FixtureFs, FixtureZfs};
 
 use crate::common;
 
-fn converge(state: &cdsk::fixture::FixtureState) -> cdsk::ConvergePlan {
-    cdsk::converge(
+fn converge(state: &czfs::fixture::FixtureState) -> czfs::ConvergePlan {
+    czfs::converge(
         &common::declaration(),
         &FixtureZfs::new(state),
         &FixtureFs::new(state),
@@ -16,7 +16,7 @@ fn converge(state: &cdsk::fixture::FixtureState) -> cdsk::ConvergePlan {
     .expect("convergence succeeds")
 }
 
-fn sets(plan: &Plan) -> Vec<&cdsk::Action> {
+fn sets(plan: &Plan) -> Vec<&czfs::Action> {
     plan.actions
         .iter()
         .filter(|action| action.argv.first().map(String::as_str) == Some("zfs"))
@@ -175,7 +175,7 @@ fn an_undeclared_class_is_a_declaration_error() {
     dataset.class = Some("typo".to_owned());
 
     let state = common::state();
-    let error = cdsk::converge(
+    let error = czfs::converge(
         &decl,
         &FixtureZfs::new(&state),
         &FixtureFs::new(&state),
@@ -183,5 +183,5 @@ fn an_undeclared_class_is_a_declaration_error() {
         common::at(),
     )
     .expect_err("an undeclared class must fail");
-    assert!(matches!(error, cdsk::Error::Declaration(_)));
+    assert!(matches!(error, czfs::Error::Declaration(_)));
 }

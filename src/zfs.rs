@@ -1,6 +1,6 @@
 //! ZFS facts, read through the `zfs` CLI's JSON output.
 //!
-//! OpenZFS 2.3 and later emit JSON for `zfs get -j` and `zfs list -j`. cdsk
+//! OpenZFS 2.3 and later emit JSON for `zfs get -j` and `zfs list -j`. czfs
 //! parses those documents and never links libzfs: the [`Zfs`] trait is the
 //! whole surface, so tests and the `--state` fixture stand in for a live pool.
 

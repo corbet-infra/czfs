@@ -3,7 +3,7 @@
 //!
 //! This module never writes to a device. It reads the live table, compares
 //! partition names, type GUIDs and sizes, and reports; fixing drift means
-//! re-running the image-write path by hand, outside cdsk.
+//! re-running the image-write path by hand, outside czfs.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};

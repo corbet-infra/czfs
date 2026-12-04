@@ -1,6 +1,6 @@
-//! Plans: the commands cdsk would run, and the runners that run them.
+//! Plans: the commands czfs would run, and the runners that run them.
 //!
-//! Every change cdsk makes is an [`Action`], an argv it prints and, only with
+//! Every change czfs makes is an [`Action`], an argv it prints and, only with
 //! `--apply`, hands to a [`Runner`]. Planning is therefore pure: a test (or a
 //! dry run) inspects the actions and executes nothing.
 
@@ -91,7 +91,7 @@ impl Runner for CommandRunner {
     }
 }
 
-/// A plan: what cdsk would do, and the events describing why.
+/// A plan: what czfs would do, and the events describing why.
 #[derive(Debug, Clone, Default)]
 pub struct Plan {
     /// The commands, in the order they must run.

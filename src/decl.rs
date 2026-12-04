@@ -1,8 +1,8 @@
-//! The declaration cdsk converges: `nixstorage`'s shape and ownership model,
+//! The declaration czfs converges: `nixstorage`'s shape and ownership model,
 //! as JSON.
 //!
 //! The Nix side resolves identities (a `nixiam` name to a uid/gid) and renders
-//! this document; cdsk consumes names and numbers only, so it holds no host
+//! this document; czfs consumes names and numbers only, so it holds no host
 //! data and no identity table of its own.
 
 use std::collections::BTreeMap;
@@ -11,7 +11,7 @@ use serde::Deserialize;
 
 use crate::error::{Error, Result};
 
-/// Everything `nixstorage` declares that cdsk acts on.
+/// Everything `nixstorage` declares that czfs acts on.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct Declaration {
     /// Dataset classes, by name.
@@ -56,7 +56,7 @@ pub enum Children {
 /// A dataset and the class it converges to.
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct ShapeDataset {
-    /// The class name; `null` names a dataset cdsk knows about but leaves out
+    /// The class name; `null` names a dataset czfs knows about but leaves out
     /// of property convergence.
     #[serde(default)]
     pub class: Option<String>,

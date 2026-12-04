@@ -1,12 +1,12 @@
 //! Ownership and top-directory mode convergence.
 
-use cdsk::Plan;
-use cdsk::fixture::{FixtureFs, FixtureState, FixtureZfs};
+use czfs::Plan;
+use czfs::fixture::{FixtureFs, FixtureState, FixtureZfs};
 
 use crate::common;
 
-fn converge(state: &FixtureState) -> cdsk::ConvergePlan {
-    cdsk::converge(
+fn converge(state: &FixtureState) -> czfs::ConvergePlan {
+    czfs::converge(
         &common::declaration(),
         &FixtureZfs::new(state),
         &FixtureFs::new(state),
@@ -16,7 +16,7 @@ fn converge(state: &FixtureState) -> cdsk::ConvergePlan {
     .expect("convergence succeeds")
 }
 
-fn with<'a>(plan: &'a Plan, program: &str) -> Vec<&'a cdsk::Action> {
+fn with<'a>(plan: &'a Plan, program: &str) -> Vec<&'a czfs::Action> {
     plan.actions
         .iter()
         .filter(|action| action.argv.first().map(String::as_str) == Some(program))
@@ -165,7 +165,7 @@ fn a_malformed_mode_fails_the_pass_before_any_action() {
         .mode = "9x9".to_owned();
     let state = common::state();
 
-    let error = cdsk::converge(
+    let error = czfs::converge(
         &decl,
         &FixtureZfs::new(&state),
         &FixtureFs::new(&state),
@@ -173,5 +173,5 @@ fn a_malformed_mode_fails_the_pass_before_any_action() {
         common::at(),
     )
     .expect_err("a malformed mode must fail");
-    assert!(matches!(error, cdsk::Error::Declaration(_)));
+    assert!(matches!(error, czfs::Error::Declaration(_)));
 }

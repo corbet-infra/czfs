@@ -3,11 +3,11 @@
 use cdrv::{InstanceId, SectorSize};
 
 use cdrv::DiskReset;
-use cdsk::disks::{
+use czfs::disks::{
     CLEAN, InstanceDisk, plan_clone_image, plan_create_zvol, plan_reset, plan_snapshot,
 };
-use cdsk::fixture::{FixtureFs, FixtureZfs, RecordingRunner};
-use cdsk::{DiskResetter, Error, Fs, Zfs};
+use czfs::fixture::{FixtureFs, FixtureZfs, RecordingRunner};
+use czfs::{DiskResetter, Error, Fs, Zfs};
 
 use crate::common;
 
@@ -163,7 +163,7 @@ fn reset_rolls_back_and_drops_newer_snapshots_safely() {
         argvs[0],
         ["zfs", "rollback", "-r", "tank/apps/vmdev/example-vm@clean"]
     );
-    assert_eq!(argvs[1], ["rm", "-f", "/var/lib/cdsk/example-vm.save"]);
+    assert_eq!(argvs[1], ["rm", "-f", "/var/lib/czfs/example-vm.save"]);
     assert_eq!(argvs.len(), 2);
     assert!(plan.events.iter().any(|event| {
         event.kind == "disk.reset" && event.data["removed_save"] == serde_json::json!(true)

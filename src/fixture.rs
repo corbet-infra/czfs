@@ -1,7 +1,7 @@
 //! Fixture-backed observations: the `--state` file, and recording doubles for
 //! tests.
 //!
-//! A live cdsk reads ZFS and the filesystem through [`crate::zfs::Zfs`] and
+//! A live czfs reads ZFS and the filesystem through [`crate::zfs::Zfs`] and
 //! [`crate::fs::Fs`]. The CLI's `--state` file carries the same facts recorded
 //! from a host (raw `zfs get -j` / `zfs list -j` documents, `lstat`-like path
 //! entries and the instance disk bindings), so a plan can be inspected without

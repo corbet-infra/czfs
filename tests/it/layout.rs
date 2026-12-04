@@ -1,7 +1,7 @@
 //! Layout verification against a declared partition table.
 
-use cdsk::fixture::FixtureTables;
-use cdsk::layout::{LayoutDecl, verify};
+use czfs::fixture::FixtureTables;
+use czfs::layout::{LayoutDecl, verify};
 
 use crate::common;
 

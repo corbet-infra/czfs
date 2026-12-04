@@ -2,9 +2,9 @@
 
 use cdrv::{Severity, Subject};
 
-use cdsk::disks::InstanceDisk;
-use cdsk::fixture::FixtureFs;
-use cdsk::save::{RestoreOutcome, plan_after_restore, plan_remove_worthless};
+use czfs::disks::InstanceDisk;
+use czfs::fixture::FixtureFs;
+use czfs::save::{RestoreOutcome, plan_after_restore, plan_remove_worthless};
 
 use crate::common;
 
@@ -23,13 +23,13 @@ fn a_rollback_removes_a_save_image_it_makes_worthless() {
     let action = plan_remove_worthless(&example_disk(), &fs)
         .expect("the fixture has a save image")
         .expect("the save image exists");
-    assert_eq!(action.argv, ["rm", "-f", "/var/lib/cdsk/example-vm.save"]);
+    assert_eq!(action.argv, ["rm", "-f", "/var/lib/czfs/example-vm.save"]);
 }
 
 #[test]
 fn removing_an_absent_save_image_is_a_no_op() {
     let mut state = common::state();
-    state.paths.remove("/var/lib/cdsk/example-vm.save");
+    state.paths.remove("/var/lib/czfs/example-vm.save");
     let fs = FixtureFs::new(&state);
     assert!(
         plan_remove_worthless(&example_disk(), &fs)
@@ -77,7 +77,7 @@ fn a_successful_restore_removes_a_leftover_image() {
 
     assert_eq!(
         plan.actions[0].argv,
-        ["rm", "-f", "/var/lib/cdsk/example-vm.save"]
+        ["rm", "-f", "/var/lib/czfs/example-vm.save"]
     );
     assert!(plan.events.iter().any(|event| event.kind == "save.removed"));
 }

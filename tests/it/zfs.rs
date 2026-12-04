@@ -1,6 +1,6 @@
 //! Parsing the `zfs` JSON documents.
 
-use cdsk::zfs::ZfsJson;
+use czfs::zfs::ZfsJson;
 
 #[test]
 fn a_recorded_zfs_get_document_parses() {

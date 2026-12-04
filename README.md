@@ -1,15 +1,15 @@
-# cdsk — storage for the VM/GPU system
+# czfs — storage for the VM/GPU system
 
-`cdsk` is the storage software behind `nixstorage`'s declarations: dataset
+`czfs` is the storage software behind `nixstorage`'s declarations: dataset
 shape convergence, ownership convergence, instance disks, and a read-only
-layout check. It is a library (`cdsk`) and a binary (`cdsk`) that computes
+layout check. It is a library (`czfs`) and a binary (`czfs`) that computes
 plans; running a plan needs an explicit `--apply`.
 
 ## Purpose
 
 - **Dataset shape.** A `nixstorage`-style declaration assigns datasets to
   classes whose `recordsize`, `compression` and extra properties are the
-  contract. `cdsk` compares them with observed ZFS state and plans only the
+  contract. `czfs` compares them with observed ZFS state and plans only the
   `zfs set` calls that close real drift, including datasets declared
   `children = "reconcile"`.
 - **Ownership and top-directory mode.** The port of `nixstorage`'s
@@ -20,7 +20,7 @@ plans; running a plan needs an explicit `--apply`.
   image's `@clean` snapshot, snapshots under class-understood names, and reset
   to `@clean` by `zfs rollback -r`. Implements the contract's `cdrv::DiskReset`,
   the seam `cwld` calls; which dataset, base and save image belong to an
-  instance is cdsk's own deployment data, not the contract's.
+  instance is czfs's own deployment data, not the contract's.
 - **Layout verify.** `sfdisk --json` against a declared partition table:
   names, type GUIDs, sizes and sector size, read-only.
 - **Save images.** A rollback removes the managed save it makes worthless; a
@@ -52,10 +52,10 @@ tests and the CLI's `--state` fixture stand in for a live host.
 
 ```sh
 # print the zfs calls and ownership changes for a declaration
-cdsk plan converge --decl fixtures/declaration.json --state fixtures/state.json
+czfs plan converge --decl fixtures/declaration.json --state fixtures/state.json
 
 # print the rollback (and save-image removal) for one instance
-cdsk plan reset example-vm --state fixtures/state.json
+czfs plan reset example-vm --state fixtures/state.json
 ```
 
 Both commands print one command per line on standard output and the events as
