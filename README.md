@@ -292,6 +292,12 @@ a clone of another base being refused; the `DiskReset` seam executing a plan;
 layout pass, failure and skip; and the save-image rules. No test touches a
 pool or a real filesystem.
 
+## Further reading
+
+[docs/dataset-encoding.md](docs/dataset-encoding.md): the properties that cannot change after
+creation, the encoding classes, converting an existing dataset's normalization, and the
+compression and record-size findings behind the declared defaults.
+
 ## License
 
 `LGPL-3.0-only WITH LGPL-3.0-linking-exception`; see `LICENSE`.
