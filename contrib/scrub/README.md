@@ -6,7 +6,7 @@ as it was and is a candidate for a rewrite into the `czfs` binary, with the test
 
 | File | Use |
 |---|---|
-| `zpool-scrub-health.sh POOL...` | Judges each pool from `zpool status -j`: clean (ONLINE, no data or scan errors), a pass in flight younger than `PASS_MAX_DAYS`, the last finished pass younger than `CYCLE_MAX_DAYS`; a running resilver is not judged. Pushes one verdict row (the AND of all pools) to a status endpoint. Environment: `TOKENFILE`, `PUSHURL`, `PUSHSUFFIX`, `GROUP`, `PASS_MAX_DAYS`, `CYCLE_MAX_DAYS`. Always exits 0. |
+| `zpool-scrub-health.sh POOL...` | Judges each pool from `zpool status -j`: clean (ONLINE, no data or scan errors), a pass in flight younger than `PASS_MAX_DAYS`, the last finished pass younger than `CYCLE_MAX_DAYS`; a running resilver is not judged. Pushes one verdict row (the AND of all pools) to a status endpoint. Environment (all required except `PUSHSUFFIX`, which may be empty): `TOKENFILE`, `PUSHURL`, `PUSHSUFFIX`, `GROUP`, `PASS_MAX_DAYS`, `CYCLE_MAX_DAYS`. Always exits 0. |
 | `zpool-scrub-health.test.sh [SCRIPT]` | The behaviour of `zpool-scrub-health.sh` against a stub `zpool`, `curl` and `date`. |
 
 ## Check

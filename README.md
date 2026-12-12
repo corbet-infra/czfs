@@ -300,6 +300,14 @@ missing destination datasets. They are kept as they are until each is rewritten 
 binary; see [contrib/znapzend/README.md](contrib/znapzend/README.md) for the scripts and their
 test.
 
+## Scrub and view helpers (`contrib/scrub`, `contrib/views`)
+
+`contrib/scrub/` holds the scrub-cycle health check of a pool (`zpool-scrub-health.sh POOL...`; settings `TOKENFILE`, `PUSHURL`, `GROUP`, `PASS_MAX_DAYS` and `CYCLE_MAX_DAYS` are required, `PUSHSUFFIX` is optional) and `contrib/views/` the ID-mapped view mount of a dataset (`office-view-mount.sh up|down`). Each has its own README with usage and its test (`bash contrib/scrub/zpool-scrub-health.test.sh`, `bash contrib/views/office-view-mount.test.sh`). Like the znapzend helpers they are kept as they are until each is rewritten into the `czfs` binary.
+
+## Run, release and deployment
+
+Run: `cargo run --release -- plan converge --decl <PATH> --state <PATH>` (a plan only; see above). The `contrib/` scripts run as they are. This repository has no binary release yet: version 0.1.0 is a tag of the source, and the deployment declarations (`nixstorage`) call the tool built from that tag. When a release is published it will follow the family's rule: one static binary plus `SHA256SUMS` on the release page, and a deployment pins its version and checksum without compiling. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Further reading
 
 [docs/dataset-encoding.md](docs/dataset-encoding.md): the properties that cannot change after
