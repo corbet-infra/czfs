@@ -9,7 +9,7 @@ as the contract.
 | File | Use |
 |---|---|
 | `znapzend-sync.sh MANIFEST` | Brings the `org.znapzend:*` plan properties of the host to their declaration with one atomic `zfs set` per dataset, touching only what differs. `MANIFEST` has one `<dataset><TAB><zetup file>` line per plan; a zetup file is `znapzendzetup export` output. `ZNAPZEND_SYNC_DRYRUN=1` only compares and prints. Needs `zfs`, `znapzendzetup`. |
-| `znapzend-slot.sh check STAMP HH:MM:SS`, `znapzend-slot.sh ran STAMP` | Runs znapzend once per scheduled slot however often its timer elapses: `check` is the `ExecCondition=` of znapzend (exit 1 = skip); `ran` is the `ExecCondition=` of a follower unit and lets it start only after a real, successful round of the slot. |
+| `znapzend-slot.sh check STAMP HH:MM:SS`, `done STAMP`, `ran STAMP` | Runs znapzend once per scheduled slot however often its timer elapses: `check` is the `ExecCondition=` of znapzend (exit 1 = skip); `done` is its `ExecStopPost=` and records a successful run; `ran` is the `ExecCondition=` of a follower unit and lets it start only after a real, successful round of the slot. |
 | `znapzend-proof.sh PLANS START` | The arrival proof of a znapzend round: every dataset of every plan took a snapshot in this round, and every mirror holds that snapshot. |
 | `znapzend-bootstrap.sh` | Seeds every destination dataset that does not exist yet (znapzend's own creation does not), then pushes one verdict to a status endpoint. Environment: `ZB_TOKENFILE`, `ZB_PUSHURL`, `ZB_PUSHSUFFIX`, `ZB_GROUP` (required), `ZB_BUDGET` (seconds, default four hours), `ZB_MANIFEST`, `ZB_EXCLUDES`. |
 | `znapzend-bootstrap.test.sh [SCRIPT]` | The behaviour of `znapzend-bootstrap.sh` against a stub `zfs` and a stub `curl`. |
