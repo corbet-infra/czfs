@@ -8,6 +8,8 @@
 #   ZB_PUSHURL     push endpoint base, ZB_PUSHSUFFIX its suffix, ZB_GROUP the gatus group (the row is `<group>_znapzend-bootstrap`)
 #   ZB_EXCLUDES    space-separated dataset patterns that are never seeded (the znapzend-zfs monitor target's excludePatterns)
 #   ZB_BUDGET      seconds the seeding may run, checked BETWEEN seeds (default 4 h)
+#   ZB_SRCPOOL     the pool whose plans are seeded (required; no default: a script that guessed a pool would touch the wrong one)
+#   ZB_DSTKEY      the destination key of the plans, the part after dst_ in the property org.znapzend:dst_<key> (required)
 #   ZB_MANIFEST    znapzend's plan manifest (one "<dataset><TAB><zetup file>" line per DECLARED plan, the file znapzend-sync.sh applies); optional
 # On PATH: zfs, curl, awk, sed, grep, sort, cut, tr, date.
 #
@@ -28,7 +30,7 @@
 #   4. The destination is the DECLARED one. This unit runs BEFORE znapzend's pre-start, and that pre-start is what writes a changed plan into
 #      the source's org.znapzend:* properties. Reading the destination off the properties alone, the first run after a switch that moved a
 #      mirror (a rename of the backup tree) would find the OLD path missing and seed a full copy there,
-#      next to the renamed mirror. With ZB_MANIFEST the destination of every declared plan comes from its zetup file (dst_blackhole=); a
+#      next to the renamed mirror. With ZB_MANIFEST the destination of every declared plan comes from its zetup file (dst_<ZB_DSTKEY>=); a
 #      stored plan that is no longer declared (the pre-start removes it) and a declared plan without a destination (snapshots only) are skipped.
 #      Without ZB_MANIFEST the stored property is used, as before.
 set -uo pipefail
@@ -37,6 +39,9 @@ TOKENFILE=${ZB_TOKENFILE:?ZB_TOKENFILE is not set}
 PUSHURL=${ZB_PUSHURL:?ZB_PUSHURL is not set}
 PUSHSUFFIX=${ZB_PUSHSUFFIX-}
 GROUP=${ZB_GROUP:?ZB_GROUP is not set}
+SRCPOOL=${ZB_SRCPOOL:?ZB_SRCPOOL is not set}
+DSTKEY=${ZB_DSTKEY:?ZB_DSTKEY is not set}
+DSTPROP=org.znapzend:dst_$DSTKEY
 BUDGET=${ZB_BUDGET:-$(( 4 * 3600 ))}
 read -r -a EXCLUDES <<< "${ZB_EXCLUDES-}"
 MANIFEST=${ZB_MANIFEST-}
@@ -50,7 +55,7 @@ if [ -n "$MANIFEST" ]; then
   fi
   while IFS=$'\t' read -r mds mfile; do
     [ -n "$mds" ] || continue
-    DECLARED[$mds]=$(sed -n 's/^dst_blackhole=//p' "$mfile" | head -n 1)
+    DECLARED[$mds]=$(sed -n "s/^dst_${DSTKEY}=//p" "$mfile" | head -n 1)
   done < "$MANIFEST"
 fi
 
@@ -99,7 +104,7 @@ newest_plan_snapshot() {
   printf '%s' "$best"
 }
 
-mapfile -t ROOTS < <(zfs get -s local -Ho name,value org.znapzend:enabled -r solid 2>/dev/null | awk '$2=="on"{print $1}')
+mapfile -t ROOTS < <(zfs get -s local -Ho name,value org.znapzend:enabled -r "$SRCPOOL" 2>/dev/null | awk '$2=="on"{print $1}')
 # With the manifest, a plan declared since the last run is seeded in this run too (its properties are written only by the pre-start that follows).
 if [ -n "$MANIFEST" ]; then
   for mds in "${!DECLARED[@]}"; do
@@ -121,14 +126,14 @@ for root in "${ROOTS[@]:-}"; do
     fi
     dst=${DECLARED[$root]}
     [ -n "$dst" ] || continue   # a declared plan without a destination: snapshots only, nothing to seed
-    stored=$(zfs get -Ho value org.znapzend:dst_blackhole "$root" 2>/dev/null)
+    stored=$(zfs get -Ho value "$DSTPROP" "$root" 2>/dev/null)
     if [ -n "$stored" ] && [ "$stored" != "-" ] && [ "$stored" != "$dst" ]; then
       echo "znapzend-bootstrap: $root moves from $stored to $dst (znapzend's pre-start writes the new destination); seeding against $dst"
     fi
   else
-    dst=$(zfs get -Ho value org.znapzend:dst_blackhole "$root" 2>/dev/null)
+    dst=$(zfs get -Ho value "$DSTPROP" "$root" 2>/dev/null)
     if [ -z "$dst" ] || [ "$dst" = "-" ]; then
-      echo "znapzend-bootstrap: WARN $root has no org.znapzend:dst_blackhole property — skipped" >&2
+      echo "znapzend-bootstrap: WARN $root has no $DSTPROP property — skipped" >&2
       continue
     fi
   fi

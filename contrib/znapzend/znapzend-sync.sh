@@ -4,6 +4,7 @@
 # MANIFEST: one "<dataset><TAB><zetup file>" line per declared plan. A zetup file is znapzend's own key=value export of a plan (what
 # `znapzendzetup export` prints), written by the deployment module from its Nix declaration, with the plan units in
 # znapzend's canonical spelling (1week -> 1weeks), so the stored values compare byte for byte. Needs zfs and znapzendzetup on PATH.
+# ZNAPZEND_SYNC_POOLS (required, space-separated) names the pools whose stored plans are read; unset or empty is an error.
 # ZNAPZEND_SYNC_DRYRUN=1 reads and compares, prints what it would write, and writes nothing.
 #
 # WHY NOT `znapzendzetup import --write`: znapzend stores a plan by deleting every org.znapzend:* property of the
@@ -24,6 +25,8 @@ set -euo pipefail
 manifest=${1:?usage: znapzend-sync.sh MANIFEST}
 dry=${ZNAPZEND_SYNC_DRYRUN:-0}
 prefix=org.znapzend
+read -r -a pools <<< "${ZNAPZEND_SYNC_POOLS-}"
+if [ "${#pools[@]}" -eq 0 ]; then echo "znapzend-sync: ZNAPZEND_SYNC_POOLS is not set" >&2; exit 2; fi
 
 log() { echo "znapzend pre-start: $*"; }
 # Priority 3 (err) in the journal through the syslog level prefix; the wording avoids the patterns of the znapzend-journal row.
@@ -44,7 +47,7 @@ trap 'rm -f -- "$work/plans" "$work/live" "$work/live.err"; rmdir -- "$work"' EX
 
 # Read 1: every dataset that stores a plan. src_plan is the key a plan cannot do without; -s local leaves inherited and received values out.
 log "reading the stored plans"
-zfs get -H -s local -r -t filesystem,volume -o name "$prefix:src_plan" solid blackhole > "$work/plans"
+zfs get -H -s local -r -t filesystem,volume -o name "$prefix:src_plan" "${pools[@]}" > "$work/plans"
 declare -A stored=()
 while IFS= read -r ds; do
   [ -n "$ds" ] && stored[$ds]=1

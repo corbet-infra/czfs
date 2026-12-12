@@ -12,12 +12,21 @@ cache_tools = [["rustc", "-vV"], ["cargo", "--version"]]
 kind = "commands"
 commands = [["bash", "contrib/znapzend/znapzend-bootstrap.test.sh"]]
 
+# The behaviour tests of the scrub health helper and the office view helper (stub tools; no pool needed).
+[checks.scrub]
+kind = "commands"
+commands = [["bash", "contrib/scrub/zpool-scrub-health.test.sh"]]
+
+[checks.views]
+kind = "commands"
+commands = [["bash", "contrib/views/office-view-mount.test.sh"]]
+
 [render]
 render_schema = 2
 
 [jobs.verify]
 scheduler = "forgejo"
 runs_on = "linux"
-checks = ["rust", "znapzend"]
+checks = ["rust", "znapzend", "scrub", "views"]
 workflow = "ci"
 command = ["bash", ".ci/run-cached.sh"]
