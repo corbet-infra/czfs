@@ -306,7 +306,7 @@ test.
 
 ## Run, release and deployment
 
-Run: `cargo run --release -- plan converge --decl <PATH> --state <PATH>` (a plan only; see above). The `contrib/` scripts run as they are. This repository has no binary release yet: version 0.1.0 is a tag of the source, and the deployment declarations (`nixstorage`) call the tool built from that tag. When a release is published it will follow the family's rule: one static binary plus `SHA256SUMS` on the release page, and a deployment pins its version and checksum without compiling. See [CHANGELOG.md](CHANGELOG.md).
+Run: `cargo run --release -- plan converge --decl <PATH> --state <PATH>` (a plan only; see above). The `contrib/` scripts run as they are. This repository has no binary release yet: version 0.1.0 is a tag of the source,. When a release is published it will follow the family's rule: one static binary plus `SHA256SUMS` on the release page, and a deployment pins its version and checksum without compiling. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Further reading
 
