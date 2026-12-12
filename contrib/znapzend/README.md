@@ -14,8 +14,8 @@ as the contract.
 | `znapzend-bootstrap.sh` | Seeds every destination dataset that does not exist yet (znapzend's own creation does not), then pushes one verdict to a status endpoint. Environment: `ZB_TOKENFILE`, `ZB_PUSHURL`, `ZB_PUSHSUFFIX`, `ZB_GROUP` (required), `ZB_BUDGET` (seconds, default four hours), `ZB_MANIFEST`, `ZB_EXCLUDES`. |
 | `znapzend-bootstrap.test.sh [SCRIPT]` | The behaviour of `znapzend-bootstrap.sh` against a stub `zfs` and a stub `curl`. |
 
-The scripts read the source pool `solid` and the destination key `blackhole` (the property
-`org.znapzend:dst_blackhole`) as written; making them arguments is part of the rewrite.
+The scripts name the source pool and the destination key (the property `org.znapzend:dst_<key>`)
+as constants in their code; making them arguments is part of the rewrite.
 
 ## Check
 

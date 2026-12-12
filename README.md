@@ -292,6 +292,14 @@ a clone of another base being refused; the `DiskReset` seam executing a plan;
 layout pass, failure and skip; and the save-image rules. No test touches a
 pool or a real filesystem.
 
+## Backup helper scripts (`contrib/znapzend`)
+
+`contrib/znapzend/` holds shell helpers around [znapzend](https://www.znapzend.org/): plan
+properties synchronised from a manifest, a once-per-slot gate, an arrival proof and a bootstrap of
+missing destination datasets. They are kept as they are until each is rewritten into the `czfs`
+binary; see [contrib/znapzend/README.md](contrib/znapzend/README.md) for the scripts and their
+test.
+
 ## Further reading
 
 [docs/dataset-encoding.md](docs/dataset-encoding.md): the properties that cannot change after
